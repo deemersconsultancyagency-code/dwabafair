@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment - Dwapa Fair</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function mockPayment() {
+      document.getElementById("pay-btn").style.display = "none";
+      document.getElementById("processing").style.display = "block";
+
+      setTimeout(() => {
+        window.location.href = "success.html";
+      }, 3000);
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Payment Page</h1>
+  </header>
+
+  <section class="payment">
+    <p><strong>Selected Slot:</strong> <span id="slot">Loading...</span></p>
+    <p><strong>Amount:</strong> <span id="amount">₵0</span></p>
+
+    <button id="pay-btn" onclick="mockPayment()">Pay Now</button>
+    <div id="processing" style="display:none;">
+      <p>Processing payment...</p>
+      <div class="spinner"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="register.html">← Back to Registration</a></p>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const slot = params.get("slot");
+    document.getElementById("slot").textContent = slot;
+    document.getElementById("amount").textContent = slot === "Premium" ? "₵1000" : "₵500";
+  </script>
+</body>
+</html>
